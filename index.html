@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Payroll System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 min-h-screen py-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 text-white">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold">Employee Payroll System</h1>
+                    <p class="text-blue-100">Calculate salaries, taxes, and benefits</p>
+                </div>
+                <div class="bg-white text-blue-700 px-4 py-2 rounded-full font-semibold">
+                    <i class="fas fa-calculator mr-2"></i>Payroll Calculator
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 p-6">
+            <!-- Input Section -->
+            <div class="lg:col-span-2 space-y-6">
+                <h2 class="text-2xl font-bold text-gray-800 border-b pb-2">Employee Details</h2>
+                
+                <!-- Employee Status -->
+                <div class="bg-white border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3">Employee Status</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" id="isActive" class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" checked>
+                                <span class="ml-2 text-gray-700">Active Employee</span>
+                            </label>
+                            <p class="text-sm text-gray-500 mt-1">1. if - Check if employee is active</p>
+                        </div>
+                        <div>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" id="isManager" class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                <span class="ml-2 text-gray-700">Manager Position</span>
+                            </label>
+                            <p class="text-sm text-gray-500 mt-1">5. ternary - Car allowance eligibility</p>
+                        </div>
+                        <div>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" id="isPermanent" class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" checked>
+                                <span class="ml-2 text-gray-700">Permanent Employee</span>
+                            </label>
+                            <p class="text-sm text-gray-500 mt-1">6. logical operators - Health insurance package</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Basic Information -->
+                <div class="bg-white border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3">Basic Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="salary" class="block text-sm font-medium text-gray-700 mb-1">Monthly Salary (₹)</label>
+                            <input type="number" id="salary" min="0" value="55000" 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                            <p class="text-sm text-gray-500 mt-1">2. if...else - Tax calculation</p>
+                        </div>
+                        
+                        <div>
+                            <label for="experience" class="block text-sm font-medium text-gray-700 mb-1">Years of Experience</label>
+                            <input type="number" id="experience" min="0" max="40" value="7" 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                            <p class="text-sm text-gray-500 mt-1">3. if...else if...else - Bonus calculation</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Department Selection -->
+                <div class="bg-white border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3">Department & Allowance</h3>
+                    <div>
+                        <p class="text-sm text-gray-700 mb-2">4. switch - Department allowance</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <button class="dept-btn bg-blue-100 text-blue-800 px-3 py-3 rounded-lg font-medium hover:bg-blue-200 transition-colors flex flex-col items-center" data-dept="IT">
+                                <i class="fas fa-laptop-code text-xl mb-1"></i>
+                                <span>IT</span>
+                                <span class="text-xs text-blue-600 mt-1">₹5000</span>
+                            </button>
+                            <button class="dept-btn bg-green-100 text-green-800 px-3 py-3 rounded-lg font-medium hover:bg-green-200 transition-colors flex flex-col items-center" data-dept="HR">
+                                <i class="fas fa-users text-xl mb-1"></i>
+                                <span>HR</span>
+                                <span class="text-xs text-green-600 mt-1">₹4000</span>
+                            </button>
+                            <button class="dept-btn bg-purple-100 text-purple-800 px-3 py-3 rounded-lg font-medium hover:bg-purple-200 transition-colors flex flex-col items-center" data-dept="Sales">
+                                <i class="fas fa-chart-line text-xl mb-1"></i>
+                                <span>Sales</span>
+                                <span class="text-xs text-purple-600 mt-1">₹3000</span>
+                            </button>
+                            <button class="dept-btn bg-gray-100 text-gray-800 px-3 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors flex flex-col items-center" data-dept="Other">
+                                <i class="fas fa-building text-xl mb-1"></i>
+                                <span>Other</span>
+                                <span class="text-xs text-gray-600 mt-1">₹1000</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="calculateBtn" 
+                        class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200 flex items-center justify-center">
+                    <i class="fas fa-calculator mr-2"></i> Calculate Payroll
+                </button>
+            </div>
+            
+            <!-- Results Section -->
+            <div class="bg-gray-50 border border-gray-200 rounded-lg p-5 h-fit">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Payroll Results</h2>
+                
+                <div id="inactiveWarning" class="bg-red-50 border border-red-200 p-4 rounded-lg mb-4 hidden">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                        <span class="text-red-700 font-medium">Employee is inactive. No payroll calculation available.</span>
+                    </div>
+                </div>
+                
+                <div id="results" class="space-y-4">
+                    <!-- Basic Salary -->
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-600 font-medium">Basic Salary</span>
+                            <span id="basicSalary" class="font-bold text-lg text-gray-800">₹0</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Tax Calculation -->
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-600 font-medium">Tax Deduction</span>
+                            <span id="taxAmount" class="font-bold text-lg text-red-600">₹0</span>
+                        </div>
+                        <p id="taxRate" class="text-sm text-gray-500">Tax rate: 0%</p>
+                    </div>
+                    
+                    <!-- Bonus -->
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-600 font-medium">Performance Bonus</span>
+                            <span id="bonusAmount" class="font-bold text-lg text-green-600">₹0</span>
+                        </div>
+                        <p id="bonusRate" class="text-sm text-gray-500">Based on experience</p>
+                    </div>
+                    
+                    <!-- Department Allowance -->
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-600 font-medium">Department Allowance</span>
+                            <span id="allowanceAmount" class="font-bold text-lg text-blue-600">₹0</span>
+                        </div>
+                        <p id="department" class="text-sm text-gray-500">No department selected</p>
+                    </div>
+                    
+                    <!-- Car Allowance -->
+                    <div id="carAllowanceSection" class="bg-white p-4 rounded-lg border border-gray-200 hidden">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-600 font-medium">Car Allowance</span>
+                            <span id="carAllowanceAmount" class="font-bold text-lg text-purple-600">₹0</span>
+                        </div>
+                        <p class="text-sm text-gray-500">5. ternary - Manager benefit</p>
+                    </div>
+                    
+                    <!-- Health Insurance -->
+                    <div id="healthInsuranceSection" class="bg-white p-4 rounded-lg border border-gray-200 hidden">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-600 font-medium">Health Insurance</span>
+                            <span class="font-bold text-lg text-green-600">Premium Covered</span>
+                        </div>
+                        <p class="text-sm text-gray-500">6. logical operators - Luxury package</p>
+                    </div>
+                    
+                    <!-- Net Salary -->
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-lg border border-blue-200">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700 font-bold text-lg">Net Salary</span>
+                            <span id="netSalary" class="font-bold text-2xl text-blue-700">₹0</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Summary -->
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <h3 class="font-bold text-gray-700 mb-2">Summary</h3>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li id="taxSummary" class="flex justify-between"><span>Tax:</span> <span>₹0 (0%)</span></li>
+                            <li id="bonusSummary" class="flex justify-between"><span>Bonus:</span> <span>₹0 (0%)</span></li>
+                            <li id="allowanceSummary" class="flex justify-between"><span>Allowance:</span> <span>₹0</span></li>
+                            <li id="carAllowanceSummary" class="flex justify-between hidden"><span>Car Allowance:</span> <span>₹0</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Department allowance values
+        const departmentAllowances = {
+            'IT': 5000,
+            'HR': 4000,
+            'Sales': 3000,
+            'Other': 1000
+        };
+        
+        // Car allowance for managers
+        const carAllowance = 15000; // Annual amount
+        
+        // Selected department
+        let selectedDepartment = 'IT';
+        
+        // Set up department buttons
+        document.querySelectorAll('.dept-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.dept-btn').forEach(btn => {
+                    btn.classList.remove('ring-2', 'ring-blue-500');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('ring-2', 'ring-blue-500');
+                
+                // Set selected department
+                selectedDepartment = this.getAttribute('data-dept');
+            });
+        });
+        
+        // Set first department as active by default
+        document.querySelector('.dept-btn').classList.add('ring-2', 'ring-blue-500');
+        
+        // Calculate payroll function
+        document.getElementById('calculateBtn').addEventListener('click', function() {
+            // Get input values
+            const isActive = document.getElementById('isActive').checked;
+            const isManager = document.getElementById('isManager').checked;
+            const isPermanent = document.getElementById('isPermanent').checked;
+            const salary = parseFloat(document.getElementById('salary').value) || 0;
+            const experience = parseFloat(document.getElementById('experience').value) || 0;
+            
+            // Get result elements
+            const inactiveWarning = document.getElementById('inactiveWarning');
+            const results = document.getElementById('results');
+            const basicSalaryEl = document.getElementById('basicSalary');
+            const taxAmountEl = document.getElementById('taxAmount');
+            const taxRateEl = document.getElementById('taxRate');
+            const bonusAmountEl = document.getElementById('bonusAmount');
+            const bonusRateEl = document.getElementById('bonusRate');
+            const allowanceAmountEl = document.getElementById('allowanceAmount');
+            const departmentEl = document.getElementById('department');
+            const carAllowanceSection = document.getElementById('carAllowanceSection');
+            const carAllowanceAmountEl = document.getElementById('carAllowanceAmount');
+            const healthInsuranceSection = document.getElementById('healthInsuranceSection');
+            const netSalaryEl = document.getElementById('netSalary');
+            const taxSummaryEl = document.getElementById('taxSummary');
+            const bonusSummaryEl = document.getElementById('bonusSummary');
+            const allowanceSummaryEl = document.getElementById('allowanceSummary');
+            const carAllowanceSummaryEl = document.getElementById('carAllowanceSummary');
+            
+            // 1. if - Check if employee is active
+            if (!isActive) {
+                inactiveWarning.classList.remove('hidden');
+                results.classList.add('hidden');
+                return;
+            } else {
+                inactiveWarning.classList.add('hidden');
+                results.classList.remove('hidden');
+            }
+            
+            // Calculate basic salary
+            basicSalaryEl.textContent = `₹${salary.toLocaleString()}`;
+            
+            // 2. if...else - Tax calculation
+            let taxRate, taxAmount;
+            if (salary >= 50000) {
+                taxRate = 10;
+                taxAmount = salary * (taxRate / 100);
+            } else {
+                taxRate = 5;
+                taxAmount = salary * (taxRate / 100);
+            }
+            
+            taxAmountEl.textContent = `₹${taxAmount.toLocaleString()}`;
+            taxRateEl.textContent = `Tax rate: ${taxRate}%`;
+            taxSummaryEl.innerHTML = `<span>Tax:</span> <span>₹${taxAmount.toLocaleString()} (${taxRate}%)</span>`;
+            
+            // 3. if...else if...else - Bonus calculation
+            let bonusRate, bonusAmount;
+            if (experience >= 10) {
+                bonusRate = 20;
+                bonusAmount = salary * (bonusRate / 100);
+            } else if (experience >= 5) {
+                bonusRate = 10;
+                bonusAmount = salary * (bonusRate / 100);
+            } else {
+                bonusRate = 5;
+                bonusAmount = salary * (bonusRate / 100);
+            }
+            
+            bonusAmountEl.textContent = `₹${bonusAmount.toLocaleString()}`;
+            bonusRateEl.textContent = `Based on ${experience} years experience (${bonusRate}%)`;
+            bonusSummaryEl.innerHTML = `<span>Bonus:</span> <span>₹${bonusAmount.toLocaleString()} (${bonusRate}%)</span>`;
+            
+            // 4. switch - Department allowance
+            let allowanceAmount = departmentAllowances[selectedDepartment] || 0;
+            allowanceAmountEl.textContent = `₹${allowanceAmount.toLocaleString()}`;
+            departmentEl.textContent = `${selectedDepartment} Department`;
+            allowanceSummaryEl.innerHTML = `<span>Allowance:</span> <span>₹${allowanceAmount.toLocaleString()}</span>`;
+            
+            // 5. ternary - Car allowance eligibility
+            let monthlyCarAllowance = 0;
+            if (isManager) {
+                monthlyCarAllowance = carAllowance / 12; // Convert annual to monthly
+                carAllowanceSection.classList.remove('hidden');
+                carAllowanceAmountEl.textContent = `₹${monthlyCarAllowance.toLocaleString()}`;
+                carAllowanceSummaryEl.classList.remove('hidden');
+                carAllowanceSummaryEl.innerHTML = `<span>Car Allowance:</span> <span>₹${monthlyCarAllowance.toLocaleString()}</span>`;
+            } else {
+                carAllowanceSection.classList.add('hidden');
+                carAllowanceSummaryEl.classList.add('hidden');
+            }
+            
+            // 6. logical operators - Health insurance package
+            if (salary >= 80000 && isPermanent) {
+                healthInsuranceSection.classList.remove('hidden');
+            } else {
+                healthInsuranceSection.classList.add('hidden');
+            }
+            
+            // Calculate net salary
+            const netSalary = salary - taxAmount + bonusAmount + allowanceAmount + monthlyCarAllowance;
+            netSalaryEl.textContent = `₹${netSalary.toLocaleString()}`;
+        });
+        
+        // Initial calculation on page load
+        document.getElementById('calculateBtn').click();
+    </script>
+</body>
+</html>
